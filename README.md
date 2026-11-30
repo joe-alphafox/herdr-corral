@@ -14,11 +14,18 @@ small mods. Each mod works on its own.
   machine; undo, redo and an archive view; keyboard-driven too (`?` on the board).
 - **Corral layout** (`layouts/corral.json`): Herdr's main window with the
   board one key (`cmd-shift-k`) or one click away.
-- **Live Board** (`mods/live-board`, `0.1.6`): every agent as a card that
+- **Live Board** (`mods/live-board`, `0.1.7`): every agent as a card that
   moves by itself, In Progress while it works and Review while it waits for
   you, with its Space / Tab, a title and your last prompt; 完成 closes an
-  agent. The **live layout** (`layouts/live.json`) flips to it with
-  `cmd-shift-k`.
+  agent. Drag an agent you keep around from Review to **Long Term**: it
+  still moves to In Progress while it works, then comes back there. A click on
+  a card's title opens its agent. The **live layout** (`layouts/live.json`)
+  flips to it with `cmd-shift-k`.
+- **Claude revive** (`revive/`): a launchd agent beside herdr-core that
+  brings a Claude agent back when the core lost its terminal (core crash,
+  reboot): `claude --resume` in the same pane, same conversation and flags,
+  in any layout and before the window opens. `revive/install.sh` installs it;
+  see `revive/README.md`.
 - **Claude titles** (`hooks/herdr-title.py`): a Claude Code hook that names
   each session in its terminal title (Haiku's short title for the first
   prompt; a `/rename` name wins), so Herdr's agents list shows a name per
